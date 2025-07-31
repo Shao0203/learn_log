@@ -39,6 +39,20 @@ def new_topic(request):
     return render(request, 'learning_logs/new_topic.html', context)
 
 
+def edit_topic(request, topic_id):
+    topic = Topic.objects.get(id=topic_id)
+    if request.method != 'POST':
+        form = TopicForm(instance=topic)
+    else:
+        form = TopicForm(instance=topic, data=request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('learning_logs:topic', topic_id=topic_id)
+
+    context = {'topic': topic, 'form': form}
+    return render(request, 'learning_logs/edit_topic.html', context)
+
+
 def new_entry(request, topic_id):
     """在主题中新建条目"""
     topic = Topic.objects.get(id=topic_id)
